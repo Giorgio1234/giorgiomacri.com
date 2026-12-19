@@ -897,6 +897,8 @@ require('./lib/votacion')({ db, route, fail, readBody, rateLimited, requireAdmin
 // Subir archivos: cualquiera sube, solo el admin ve y descarga (/subir)
 const RAW = Symbol('raw'); // la ruta ya escribió la respuesta (descargas)
 require('./lib/archivos')({ db, route, fail, rateLimited, requireAdmin, sessionFrom, clientIp, now, RAW, dataDir: path.dirname(DB_PATH) });
+// Matense Awards · El Chiqui de Oro: votación en vivo en la gala (/chiqui/votar, /chiqui/resultados, /chiqui/admin)
+require('./lib/chiqui')({ db, route, fail, readBody, rateLimited, clientIp, now, RAW, dataDir: path.dirname(DB_PATH) });
 
 if (TEST_CLOCK) {
   route('POST', '/__clock', async (req) => { const b = await readBody(req); clockOffset = Number(b.offsetMs) || 0; return { now: now() }; });

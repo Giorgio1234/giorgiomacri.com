@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>El Chiqui de Oro · Admin</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#140A1E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Anton&display=swap">
+<style>
+/* El Chiqui de Oro (Matense Awards 2026): estética GTA VI compartida por /chiqui/votar, /chiqui/resultados y /chiqui/admin.
+   Pricedown: se usa la instalada en la compu (PowerPoint en Windows) o /chiqui/pricedown.otf; si no hay, Anton.
+   Pricedown no tiene Ñ: las palabras con Ñ van con la otra fuente (clase .nn, la agrega chiquiGta()). */
+@font-face { font-family: 'Pricedown Chiqui'; font-display: swap;
+  src: local('Pricedown Black'), local('Pricedown Bl'), local('Pricedown'), url('/chiqui/pricedown.otf') format('opentype'), url('/awards/votar/pricedown.otf') format('opentype'); }
+:root {
+  --fondo: #140A1E; --tarjeta: #2A123A; --violeta: #7B2CFF; --rosa: #FF2EA6; --naranja: #FF9A2E; --oro: #FFC83D; --oro2: #FFE9A3;
+  --texto: #FFF6EC; --apagado: #CDB8E6;
+  --gta: 'Pricedown Chiqui', 'Anton', Impact, sans-serif;
+  --alt: 'Anton', Impact, sans-serif;
+  --cond: 'Bahnschrift', 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--fondo); color: var(--texto); font-family: var(--cond); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; touch-action: manipulation; }
+[hidden] { display: none !important; }
+.gta { font-family: var(--gta); font-weight: 400; text-transform: uppercase; line-height: .95; letter-spacing: .01em; }
+.gta .nn { font-family: var(--alt); letter-spacing: 0; }
+.gold { background: linear-gradient(180deg, #FFF4C2 0%, var(--oro) 45%, #E08A12 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  padding: .16em .05em .06em; /* lugar para tildes y signos: fuera de la caja el texto con degradé no se pinta */
+  filter: drop-shadow(0 3px 0 #3a1500) drop-shadow(0 0 18px rgba(255, 200, 61, .35)); }
+.hud { display: inline-block; background: var(--oro); color: #000; border: 3px solid #000; padding: 6px 12px 5px; font: 700 14px/1 var(--cond); letter-spacing: .16em; text-transform: uppercase; box-shadow: 4px 4px 0 #000; }
+/* Foto o iniciales */
+.ph { position: relative; overflow: hidden; background: linear-gradient(135deg, var(--violeta), var(--rosa) 55%, var(--naranja)); display: flex; align-items: center; justify-content: center; }
+.ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 28%; }
+.ph .ini { font-family: var(--alt); color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.35); letter-spacing: .02em; }
+
+body { min-height: 100dvh; font-size: 18px; background: radial-gradient(ellipse at 50% -10%, rgba(255,46,166,.28), transparent 55%), radial-gradient(ellipse at 100% 100%, rgba(255,154,46,.16), transparent 50%), var(--fondo); background-attachment: fixed; }
+main { max-width: 760px; margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 14px 60px; }
+h1 { margin: 12px 0 4px; font-size: 54px; }
+h2 { margin: 30px 0 12px; font: 700 22px var(--cond); letter-spacing: .14em; text-transform: uppercase; color: var(--oro); }
+.panel { background: rgba(42,18,58,.88); border: 3px solid #000; box-shadow: 5px 5px 0 #000; padding: 16px; position: relative; }
+.panel::before { content: ''; position: absolute; inset: 0; border: 2px solid rgba(255,46,166,.6); pointer-events: none; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; }
+.stats b { display: block; font: 400 40px/1 var(--alt); color: var(--oro); }
+.stats span { font: 700 14px var(--cond); letter-spacing: .14em; text-transform: uppercase; color: var(--apagado); }
+.stats .on { color: #3DFF8B; } .stats .off { color: var(--rosa); }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+.btn { border: 3px solid #000; background: var(--naranja); color: #000; padding: 16px 10px; font: 700 19px/1.05 var(--cond); letter-spacing: .1em; text-transform: uppercase; box-shadow: 4px 4px 0 #000; }
+.btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 #000; }
+.btn:disabled { opacity: .45; }
+.btn.green { background: #3DFF8B; } .btn.gold { background: var(--oro); } .btn.pink { background: var(--rosa); } .btn.dark { background: #CDB8E6; }
+.btn.wide { grid-column: 1 / -1; }
+.link { border: 0; background: none; color: var(--oro2); font: 700 15px var(--cond); letter-spacing: .12em; text-transform: uppercase; padding: 8px 0; text-decoration: underline; text-underline-offset: 3px; }
+.rank { display: grid; gap: 8px; }
+.r { display: grid; grid-template-columns: 26px 44px 1fr 46px; align-items: center; gap: 10px; }
+.r .i { font: 700 16px var(--cond); color: var(--apagado); text-align: right; }
+.r .ph { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--oro); }
+.r .bar { position: relative; height: 34px; background: rgba(255,255,255,.07); border: 2px solid #000; overflow: hidden; }
+.r .bar i { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, var(--violeta), var(--rosa) 60%, var(--naranja)); transition: width .4s var(--ease); }
+.r.lead .bar i { background: linear-gradient(90deg, #E08A12, var(--oro), #FFF1B0); }
+.r .bar span { position: relative; display: block; padding: 6px 10px; font: 700 19px/1 var(--cond); text-transform: uppercase; text-shadow: 0 1px 3px #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.r .n { font: 400 28px/1 var(--alt); text-align: right; }
+.r.lead .n { color: var(--oro); }
+textarea { width: 100%; min-height: 220px; resize: vertical; background: rgba(20,10,30,.9); border: 2px solid var(--rosa); color: var(--texto); padding: 10px 12px; font: 500 18px/1.35 var(--cond); outline: none; }
+.photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.pc { text-align: center; }
+.pc .ph { width: 100%; aspect-ratio: 1; border: 2px solid var(--oro); }
+.pc .nm { margin: 6px 0 2px; font: 700 17px var(--cond); text-transform: uppercase; }
+.pc label, .pc button { display: inline-block; margin: 2px 4px; font: 700 13px var(--cond); letter-spacing: .1em; text-transform: uppercase; color: var(--oro2); background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 4px 0; }
+.pc input { display: none; }
+.note { font: 500 16px/1.35 var(--cond); color: var(--apagado); margin: 10px 0 0; }
+.note code { background: rgba(0,0,0,.35); padding: 1px 5px; font-size: 14px; }
+.err { margin: 12px 0 0; color: #ffd0e6; background: rgba(255,46,166,.2); border: 2px solid var(--rosa); padding: 8px 12px; font: 500 17px var(--cond); }
+.toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: var(--oro); color: #000; border: 3px solid #000; box-shadow: 4px 4px 0 #000; padding: 10px 18px; font: 700 17px var(--cond); letter-spacing: .08em; text-transform: uppercase; z-index: 5; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 6px; }
+.links a { color: var(--oro2); font: 700 15px var(--cond); letter-spacing: .1em; text-transform: uppercase; }
+.lock { text-align: center; padding: 18vh 10px; }
+.lock input { width: 100%; max-width: 340px; padding: 12px; margin-top: 16px; background: rgba(20,10,30,.9); border: 2px solid var(--rosa); color: var(--texto); font: 600 20px var(--cond); text-align: center; }
+</style>
+</head>
+<body>
+<main id="app"></main>
+
+<script>
+// El Chiqui de Oro: utilidades compartidas
+const chiquiApi = '/api/sudoku/chiqui';
+function chiquiEsc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+// Texto para títulos en Pricedown: las palabras con Ñ van con otra fuente (Pricedown no tiene Ñ)
+function chiquiGta(t) { return chiquiEsc(t).split(/(\s+)/).map(w => /[ñÑ]/.test(w) ? '<span class="nn">' + w + '</span>' : w).join(''); }
+function chiquiInitials(name) {
+  const w = String(name).replace(/^(el|la)\s+/i, '').trim().split(/\s+/);
+  return ((w[0] || '?')[0] + (w[1] ? w[1][0] : (w[0] || '')[1] || '')).toUpperCase();
+}
+// Foto del nominado (o sus iniciales). size: tamaño de las iniciales en px
+function chiquiPhoto(n, size) {
+  return '<div class="ph"><span class="ini" style="font-size:' + size + 'px">' + chiquiEsc(chiquiInitials(n.name)) + '</span>' +
+    (n.photo ? '<img src="' + chiquiEsc(n.photo) + '" alt="" loading="eager" decoding="async" onerror="this.remove()">' : '') + '</div>';
+}
+async function chiquiFetch(path, opts = {}, timeoutMs = 6000) {
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), timeoutMs);
+  try {
+    const r = await fetch(chiquiApi + path, Object.assign({ cache: 'no-store', credentials: 'same-origin', signal: ctl.signal }, opts));
+    let data = {}; try { data = await r.json(); } catch (e) {}
+    if (!r.ok) { const e = new Error(data.error || 'Error ' + r.status); e.status = r.status; throw e; }
+    return data;
+  } finally { clearTimeout(t); }
+}
+
+(function () {
+  const app = document.getElementById('app');
+  const qs = new URLSearchParams(location.search);
+  let KEY = qs.get('key') || '';
+  try { if (KEY) sessionStorage.setItem('gm-chiqui-key', KEY); else KEY = sessionStorage.getItem('gm-chiqui-key') || ''; } catch (e) {}
+  let data = null, err = '', busy = false, editing = false;
+  const STATE = { closed: 'Cerrada', open: 'Abierta', revealed: 'Revelada' };
+
+  const api = (path, opts = {}) => chiquiFetch(path, Object.assign({}, opts, { headers: Object.assign({ 'X-Chiqui-Key': KEY }, opts.headers || {}) }), 20000);
+  function toast(t) { const el = document.createElement('div'); el.className = 'toast'; el.textContent = t; document.body.appendChild(el); setTimeout(() => el.remove(), 1800); }
+
+  async function load() {
+    if (!KEY) return lock();
+    try { data = await api('/admin'); err = ''; render(); }
+    catch (e) { if (e.status === 401 || e.status === 429) { KEY = ''; try { sessionStorage.removeItem('gm-chiqui-key'); } catch (x) {} return lock(e.message); } err = 'Sin conexión con el servidor.'; render(); }
+  }
+  function lock(msg) {
+    app.innerHTML = '<div class="lock"><span class="hud">El Chiqui de Oro · Admin</span><h1 class="gta gold">' + chiquiGta('Clave') + '</h1>' +
+      (msg ? '<p class="err">' + chiquiEsc(msg) + '</p>' : '') +
+      '<form id="f"><input id="k" type="password" autocomplete="current-password" placeholder="Clave de admin"><br><button class="btn gold" style="margin-top:14px;min-width:200px">Entrar</button></form></div>';
+    document.getElementById('f').onsubmit = e => { e.preventDefault(); KEY = document.getElementById('k').value.trim(); try { sessionStorage.setItem('gm-chiqui-key', KEY); } catch (x) {} load(); };
+  }
+
+  async function act(body, msg) {
+    if (busy) return; busy = true; render();
+    try { data = await api('/admin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); err = ''; if (msg) toast(msg); }
+    catch (e) { err = e.message; }
+    busy = false; render();
+  }
+
+  function render() {
+    if (!data) { app.innerHTML = err ? '<p class="err">' + chiquiEsc(err) + '</p>' : '<p class="note">Cargando…</p>'; return; }
+    if (editing) return; // no pisar lo que se está escribiendo
+    const st = data.state, list = data.nominees.slice();
+    const max = Math.max(0, ...list.map(n => n.votes));
+    const ranked = list.map((n, i) => ({ n, i })).sort((a, b) => b.n.votes - a.n.votes || a.i - b.i).map(x => x.n);
+    const ago = data.lastVoteAt ? Math.round((data.now - data.lastVoteAt) / 1000) : null;
+    const dis = busy ? ' disabled' : '';
+    app.innerHTML =
+      '<span class="hud">Admin · Matense Awards 2026</span><h1 class="gta gold">' + chiquiGta('El Chiqui de Oro') + '</h1>' +
+      '<div class="links"><a href="/chiqui/votar/" target="_blank" rel="noopener">Votar ↗</a><a href="/chiqui/resultados/" target="_blank" rel="noopener">Resultados ↗</a></div>' +
+      (err ? '<p class="err">' + chiquiEsc(err) + '</p>' : '') +
+      '<h2>Estado</h2><div class="panel"><div class="stats">' +
+        '<div><b class="' + (st === 'open' ? 'on' : 'off') + '">' + STATE[st] + '</b><span>Votación</span></div>' +
+        '<div><b>' + data.total + '</b><span>' + (data.total === 1 ? 'Voto' : 'Votos') + '</span></div>' +
+        '<div><b class="' + (data.bars ? 'on' : 'off') + '">' + (data.bars ? 'Visibles' : 'Ocultas') + '</b><span>Barras</span></div>' +
+      '</div>' + (ago !== null ? '<p class="note" style="text-align:center">Último voto hace ' + (ago < 60 ? ago + ' s' : Math.round(ago / 60) + ' min') + '</p>' : '') + '<div class="actions">' +
+        '<button class="btn green" data-a="open"' + (st === 'open' ? ' disabled' : dis) + '>Abrir votación</button>' +
+        '<button class="btn gold" data-a="reveal"' + (st === 'revealed' ? ' disabled' : dis) + '>Cerrar y revelar ganador</button>' +
+        '<button class="btn dark" data-a="bars"' + dis + '>' + (data.bars ? 'Ocultar barras' : 'Mostrar barras') + '</button>' +
+        '<button class="btn pink" data-a="reset"' + (data.total ? dis : ' disabled') + '>Reiniciar votos</button>' +
+      '</div>' + (st === 'open' ? '<button class="link" data-a="close">Cerrar sin revelar</button>' : '') + '</div>' +
+      '<h2>Conteo' + (data.bars ? '' : ' (en la pantalla está oculto)') + '</h2><div class="panel"><div class="rank">' +
+        (ranked.length ? ranked.map((n, i) => '<div class="r' + (max && n.votes === max ? ' lead' : '') + '"><span class="i">' + (i + 1) + '</span>' + chiquiPhoto(n, 16) +
+          '<div class="bar"><i style="width:' + (max ? n.votes / max * 100 : 0) + '%"></i><span>' + chiquiEsc(n.name) + '</span></div><span class="n">' + n.votes + '</span></div>').join('')
+          : '<p class="note">Cargá los nominados abajo.</p>') +
+      '</div></div>' +
+      '<h2>Nominados</h2><div class="panel"><textarea id="names" placeholder="Uno por línea">' + chiquiEsc(list.map(n => n.name).join('\n')) + '</textarea>' +
+        '<p class="note">Uno por línea, en el orden de la grilla. Si sacás a alguien que ya tenía votos, se borran sus votos.</p>' +
+        '<button class="btn gold" id="saveNames" style="margin-top:12px"' + dis + '>Guardar nominados</button></div>' +
+      (list.length ? '<h2>Fotos</h2><div class="panel"><div class="photos">' + list.map(n =>
+        '<div class="pc">' + chiquiPhoto(n, 40) + '<div class="nm">' + chiquiEsc(n.name) + '</div>' +
+        '<button data-photo="' + n.id + '">' + (n.photo ? 'Cambiar' : 'Subir foto') + '</button>' +
+        (n.photoUploaded ? '<button data-delphoto="' + n.id + '">Quitar</button>' : '') + '</div>').join('') + '</div>' +
+        '<p class="note">También se pueden subir por SFTP a <code>/var/www/giorgiomacri.com/chiqui/fotos/</code>, con el nombre de cada uno (por ejemplo <code>El Gordo.jpg</code> o <code>gordo.png</code>). Las que se suben acá tienen prioridad.</p></div>' : '');
+  }
+
+  app.addEventListener('click', e => {
+    const b = e.target.closest('[data-a]');
+    if (b && !b.disabled) {
+      const a = b.dataset.a;
+      if (a === 'open') act({ action: 'open' }, 'Votación abierta');
+      if (a === 'close') act({ action: 'close' }, 'Votación cerrada');
+      if (a === 'reveal' && confirm('¿Cerrar la votación y revelar el ganador en la pantalla?')) act({ action: 'reveal' }, 'Revelando…');
+      if (a === 'bars') act({ action: 'bars', show: !data.bars }, data.bars ? 'Barras ocultas' : 'Barras visibles');
+      if (a === 'reset' && confirm('¿Borrar los ' + data.total + ' votos? Todos van a poder votar de nuevo.')) act({ action: 'reset' }, 'Votos reiniciados');
+    }
+    if (e.target.id === 'saveNames') {
+      editing = false;
+      act({ action: 'nominees', names: document.getElementById('names').value }, 'Nominados guardados');
+    }
+    const ph = e.target.closest('[data-photo]');
+    if (ph) { pickFor = ph.dataset.photo; pick.click(); }
+    const del = e.target.closest('[data-delphoto]');
+    if (del) api('/admin/foto/' + del.dataset.delphoto, { method: 'DELETE' }).then(d => { data = d; render(); toast('Foto quitada'); }).catch(x => { err = x.message; render(); });
+  });
+  app.addEventListener('focusin', e => { if (e.target.id === 'names') editing = true; });
+  app.addEventListener('focusout', e => { if (e.target.id === 'names') setTimeout(() => { editing = false; }, 300); });
+  // Un solo selector de archivos fuera de la página (la página se redibuja cada 2 s)
+  const pick = document.createElement('input'); pick.type = 'file'; pick.accept = 'image/*'; pick.hidden = true; document.body.appendChild(pick);
+  let pickFor = null;
+  pick.addEventListener('change', async () => {
+    const f = pick.files[0], id = pickFor; pick.value = '';
+    if (!f || !id) return;
+    toast('Subiendo…');
+    try {
+      const blob = await shrink(f);
+      data = await api('/admin/foto/' + id, { method: 'PUT', headers: { 'Content-Type': blob.type }, body: blob });
+      err = ''; toast('Foto lista');
+    } catch (x) { err = x.message || 'No se pudo subir la foto.'; }
+    render();
+  });
+  // Achica la foto en el navegador (lado mayor 900 px, JPEG) para que entre en el límite de 1 MB de Nginx
+  async function shrink(file) {
+    const url = URL.createObjectURL(file);
+    try {
+      const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('No se pudo leer la imagen (probá con JPG o PNG).')); i.src = url; });
+      const s = Math.min(1, 900 / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      for (const q of [.86, .74, .6]) { const b = await new Promise(r => c.toBlob(r, 'image/jpeg', q)); if (b && b.size < 900 * 1024) return b; }
+      throw new Error('La foto es demasiado pesada.');
+    } finally { URL.revokeObjectURL(url); }
+  }
+
+  load();
+  setInterval(() => { if (!document.hidden && !busy && KEY && data) load(); }, 2000);
+})();
+</script>
+</body>
+</html>

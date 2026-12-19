@@ -1,0 +1,268 @@
+<title>El Chiqui de Oro · Resultados</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#140A1E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Anton&display=swap">
+<link rel="preload" as="image" href="/awards/votar/cielo.webp">
+<style>
+/*@shared/chiqui.css*/
+/* Pantalla para el proyector (PowerPoint · Web Viewer): escenario fijo de 1920×1080 que se escala al tamaño disponible */
+html, body { height: 100%; overflow: hidden; background: #07030C; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform: translate(-50%, -50%) scale(var(--s, .5)); overflow: hidden; background: var(--fondo); }
+
+/* Fondo: atardecer, ciudad y palmeras */
+.bg, .bg > * { position: absolute; inset: 0; }
+.sky { background: url('/awards/votar/cielo.webp') center 64% / cover no-repeat; }
+.city { background: url('/awards/votar/ciudad.webp') center bottom / 1920px auto no-repeat; opacity: .95; }
+.palm { background: url('/awards/votar/palmeras.webp') no-repeat; background-size: 1920px auto; animation: sway 16s ease-in-out infinite; }
+.palm.l { right: 50%; background-position: left bottom; } .palm.r { left: 50%; background-position: right bottom; animation-delay: -4s; }
+@keyframes sway { 0%, 100% { transform: translateX(-18px); } 50% { transform: translateX(18px); } }
+.veil { background: linear-gradient(180deg, rgba(20,10,30,.80) 0%, rgba(20,10,30,.62) 32%, rgba(20,10,30,.72) 100%), radial-gradient(ellipse at 50% 120%, rgba(255,46,166,.22), transparent 60%); }
+.reveal-on .veil { background: rgba(14,6,22,.82); }
+
+/* Encabezado: título, total y QR */
+header { position: absolute; left: 80px; right: 80px; top: 34px; height: 370px; display: flex; align-items: flex-start; gap: 40px; transition: opacity .6s; }
+.brand { flex: 1; min-width: 0; }
+.brand h1 { margin: 2px 0 0 -6px; font-size: 128px; line-height: .9; }
+.pill { display: inline-flex; align-items: center; gap: 14px; margin-top: 8px; padding: 10px 22px 9px 18px; border: 3px solid #000; background: rgba(20,10,30,.85); box-shadow: 5px 5px 0 #000; font: 700 30px/1 var(--cond); letter-spacing: .14em; text-transform: uppercase; }
+.pill i { width: 20px; height: 20px; border-radius: 50%; background: #777; border: 2px solid #000; }
+.pill.open i { background: #3DFF8B; box-shadow: 0 0 16px #3DFF8B; animation: blink 1.2s ease-in-out infinite; }
+.pill.closed i { background: var(--rosa); }
+@keyframes blink { 50% { opacity: .35; } }
+.hud { font-size: 22px; padding: 8px 16px 7px; }
+.total { align-self: center; text-align: center; min-width: 250px; }
+.total b { display: block; font-size: 170px; line-height: .9; }
+.total span { font: 700 36px/1 var(--cond); letter-spacing: .25em; text-transform: uppercase; color: var(--oro2); }
+.qr { width: 300px; text-align: center; }
+.qr .cap { font: 700 30px/1 var(--cond); letter-spacing: .06em; white-space: nowrap; text-transform: uppercase; color: var(--oro); margin-bottom: 12px; text-shadow: 0 3px 0 #000; }
+.qr .box { background: #fff; border: 6px solid var(--oro); box-shadow: 0 0 0 4px #000, 8px 8px 0 4px #000, 0 0 50px rgba(255,200,61,.35); padding: 4px; }
+.qr img { display: block; width: 100%; image-rendering: pixelated; }
+
+/* Barras */
+#rows { position: absolute; left: 80px; right: 80px; top: 432px; height: 616px; transition: opacity .6s; }
+.row { position: absolute; left: 0; top: 0; height: 74px; display: flex; align-items: center; gap: 18px; transition: transform .7s var(--ease); }
+.row .ph { flex: none; width: 70px; height: 70px; border-radius: 50%; border: 4px solid var(--oro); box-shadow: 0 0 0 3px #000; }
+.row .nm { flex: none; width: 250px; font: 700 40px/1 var(--cond); text-transform: uppercase; letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 3px 0 #000; }
+.track { flex: 1; height: 46px; transform: skewX(-14deg); background: rgba(255,255,255,.08); border: 3px solid #000; box-shadow: 4px 4px 0 #000; overflow: hidden; }
+.fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--violeta), var(--rosa) 60%, var(--naranja)); transition: width .7s var(--ease); }
+.row.lead .fill { background: linear-gradient(90deg, #E08A12, var(--oro) 55%, #FFF1B0); box-shadow: 0 0 24px rgba(255,200,61,.6); }
+.row .ct { flex: none; width: 92px; text-align: right; font: 400 56px/1 var(--alt); text-shadow: 0 3px 0 #000; }
+.row.lead .ct { color: var(--oro); }
+
+/* Barras ocultas */
+#hidden { position: absolute; left: 80px; right: 80px; top: 420px; height: 640px; text-align: center; transition: opacity .6s; }
+#hidden h2 { margin: 0 0 22px; font-size: 100px; }
+.faces { display: flex; flex-wrap: wrap; justify-content: center; gap: 26px 30px; }
+.face { width: 172px; }
+.face .ph { width: 150px; height: 150px; margin: 0 auto; border-radius: 50%; border: 5px solid var(--rosa); box-shadow: 0 0 0 3px #000; animation: bob 3.2s ease-in-out infinite; }
+.face span { display: block; margin-top: 10px; font: 700 30px/1 var(--cond); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 3px 0 #000; }
+@keyframes bob { 50% { transform: translateY(-8px); } }
+.fadeout { opacity: 0; pointer-events: none; }
+
+/* Revelación */
+#reveal { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.sus h2 { margin: 0; font-size: 92px; animation: pulse 1s ease-in-out infinite; }
+.slot { position: relative; width: 440px; height: 440px; margin: 50px auto 0; }
+.slot .ph { width: 100%; height: 100%; border-radius: 50%; border: 8px solid var(--oro); box-shadow: 0 0 0 6px #000, 0 0 80px rgba(255,200,61,.5); filter: brightness(.55) blur(2px); }
+.slot .q { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 400 260px/1 var(--alt); color: var(--oro); text-shadow: 0 8px 0 #000; }
+.drum { margin-top: 44px; display: flex; gap: 16px; justify-content: center; }
+.drum i { width: 22px; height: 22px; background: var(--oro); border: 3px solid #000; transform: rotate(45deg); animation: drum .5s ease-in-out infinite alternate; }
+.drum i:nth-child(2) { animation-delay: .17s; } .drum i:nth-child(3) { animation-delay: .34s; }
+@keyframes drum { to { transform: rotate(45deg) scale(.4); opacity: .4; } }
+@keyframes pulse { 50% { transform: scale(1.04); } }
+.flash { position: absolute; inset: 0; background: #FFF4D6; pointer-events: none; animation: flash .9s ease-out forwards; }
+@keyframes flash { from { opacity: 1; } to { opacity: 0; } }
+
+.win .title { margin: 0; font-size: 116px; animation: drop .8s var(--ease) both; }
+.win .hud { animation: drop .8s var(--ease) both; }
+.hero { position: relative; margin: 34px auto 0; animation: zoomin 1s var(--ease) .15s both; }
+.hero .rays { position: absolute; left: 50%; top: 50%; width: 1100px; height: 1100px; margin: -550px 0 0 -550px; border-radius: 50%;
+  background: repeating-conic-gradient(rgba(255,200,61,.20) 0 7deg, transparent 7deg 18deg); -webkit-mask: radial-gradient(circle, #000 20%, transparent 68%); mask: radial-gradient(circle, #000 20%, transparent 68%); animation: spin 24s linear infinite; }
+.hero .ph { position: relative; border-radius: 50%; border: 10px solid var(--oro); box-shadow: 0 0 0 7px #000, 0 0 120px rgba(255,200,61,.65); }
+.win .name { position: relative; margin: 30px 0 0; animation: zoomin .9s var(--ease) .45s both; }
+.win .votes { position: relative; margin-top: 18px; font: 700 40px/1 var(--cond); letter-spacing: .2em; text-transform: uppercase; color: var(--oro2); animation: drop .8s var(--ease) .8s both; }
+.ties { display: flex; justify-content: center; gap: 50px; margin-top: 40px; }
+.ties .t { animation: zoomin 1s var(--ease) both; }
+.ties .t .name { font-size: 84px; margin-top: 24px; }
+.tieLabel { display: inline-block; margin-top: 22px; padding: 10px 26px 8px; background: var(--rosa); color: #000; border: 4px solid #000; box-shadow: 6px 6px 0 #000; font: 700 40px/1 var(--cond); letter-spacing: .2em; text-transform: uppercase; animation: drop .8s var(--ease) .3s both; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes zoomin { from { opacity: 0; transform: scale(.6); } }
+@keyframes drop { from { opacity: 0; transform: translateY(-30px); } }
+#confetti { position: absolute; inset: 0; pointer-events: none; }
+#net { position: absolute; right: 18px; bottom: 14px; font: 600 20px var(--cond); color: var(--apagado); letter-spacing: .1em; text-transform: uppercase; opacity: .8; }
+</style>
+<div id="stage">
+  <div class="bg"><div class="sky"></div><div class="city"></div><div class="palm l"></div><div class="palm r"></div><div class="veil"></div></div>
+  <header id="head">
+    <div class="brand">
+      <span class="hud">Matense Awards 2026</span>
+      <h1 class="gta gold" id="title"></h1>
+      <div><span class="pill" id="pill"><i></i><span id="pillTxt">Cargando…</span></span></div>
+    </div>
+    <div class="total"><b class="gta gold" id="total">0</b><span id="totalLbl">votos</span></div>
+    <div class="qr"><div class="cap">Escaneá y votá</div><div class="box"><img src="/chiqui/qr-votar.svg" alt="QR para votar"></div></div>
+  </header>
+  <section id="rows"></section>
+  <section id="hidden" hidden></section>
+  <section id="reveal" hidden></section>
+  <canvas id="confetti" width="1920" height="1080" hidden></canvas>
+  <div id="net" hidden>Reconectando…</div>
+</div>
+
+<script>
+/*@shared/chiqui.js*/
+(function () {
+  const $ = id => document.getElementById(id);
+  const stage = $('stage');
+  $('title').innerHTML = chiquiGta('El Chiqui') + '<br>' + chiquiGta('de Oro');
+  function fit() { stage.style.setProperty('--s', Math.min(innerWidth / 1920, innerHeight / 1080)); }
+  addEventListener('resize', fit); fit();
+
+  let data = null, v = 0, fails = 0, shownReveal = null, revealTimer = null, rowsBuilt = '';
+  const preloaded = new Set();
+  function preload(list) { for (const n of list) if (n.photo && !preloaded.has(n.photo)) { preloaded.add(n.photo); const i = new Image(); i.src = n.photo; } }
+
+  /* ---------- Barras ---------- */
+  function renderRows() {
+    const list = data.nominees, box = $('rows');
+    const sig = list.map(n => n.id + ':' + n.name + ':' + n.photo).join('|');
+    if (sig !== rowsBuilt) {
+      rowsBuilt = sig;
+      box.innerHTML = list.map(n => '<div class="row" data-id="' + n.id + '">' + chiquiPhoto(n, 28) + '<div class="nm">' + chiquiEsc(n.name) + '</div><div class="track"><div class="fill"></div></div><div class="ct">0</div></div>').join('');
+    }
+    const n = list.length, cols = n > 8 ? 2 : 1, rows = Math.max(1, Math.ceil(n / cols));
+    const gap = 60, colW = (1760 - gap * (cols - 1)) / cols, rowH = Math.min(96, 616 / rows);
+    const sorted = list.map((x, i) => ({ x, i })).sort((a, b) => (b.x.votes || 0) - (a.x.votes || 0) || a.i - b.i);
+    const max = Math.max(0, ...list.map(x => x.votes || 0));
+    sorted.forEach(({ x }, rank) => {
+      const el = box.querySelector('.row[data-id="' + x.id + '"]'); if (!el) return;
+      const c = Math.floor(rank / rows), r = rank % rows;
+      el.style.width = colW + 'px';
+      el.style.transform = 'translate(' + (c * (colW + gap)) + 'px,' + (r * rowH + (rowH - 74) / 2) + 'px)';
+      el.querySelector('.fill').style.width = (max ? (x.votes || 0) / max * 100 : 0) + '%';
+      el.querySelector('.ct').textContent = x.votes || 0;
+      el.classList.toggle('lead', max > 0 && x.votes === max);
+    });
+  }
+  function renderHidden() {
+    const box = $('hidden');
+    const sig = 'h' + data.nominees.map(n => n.id + n.name + n.photo).join('|');
+    if (box.dataset.sig === sig) return;
+    box.dataset.sig = sig;
+    const k = data.nominees.length, size = k > 16 ? 120 : 150;
+    box.innerHTML = '<h2 class="gta gold">' + chiquiGta('¿Quién se lo lleva?') + '</h2><div class="faces">' +
+      data.nominees.map((n, i) => '<div class="face" style="width:' + (size + 22) + 'px">' +
+        chiquiPhoto(n, Math.round(size * .34)).replace('class="ph"', 'class="ph" style="width:' + size + 'px;height:' + size + 'px;animation-delay:' + (-i * .37).toFixed(2) + 's"') +
+        '<span>' + chiquiEsc(n.name) + '</span></div>').join('') + '</div>';
+  }
+
+  /* ---------- Revelación ---------- */
+  function stopReveal() {
+    clearTimeout(revealTimer); revealTimer = null; shownReveal = null;
+    $('reveal').hidden = true; $('reveal').innerHTML = ''; stage.classList.remove('reveal-on'); confetti(false);
+  }
+  function suspense(done) {
+    const pool = data.nominees.length ? data.nominees : [{ name: '?', photo: null }];
+    const box = $('reveal');
+    box.innerHTML = '<div class="sus"><h2 class="gta gold">' + chiquiGta('Y el Chiqui de Oro 2026') + '<br>' + chiquiGta('es para…') + '</h2>' +
+      '<div class="slot" id="slot"></div><div class="drum"><i></i><i></i><i></i></div></div>';
+    const slot = $('slot');
+    const t0 = performance.now(), DUR = 6500;
+    let i = Math.floor(Math.random() * pool.length);
+    (function tick() {
+      const el = performance.now() - t0;
+      if (el >= DUR) return done();
+      i = (i + 1) % pool.length;
+      slot.innerHTML = chiquiPhoto(pool[i], 150) + '<div class="q">?</div>';
+      const p = el / DUR; revealTimer = setTimeout(tick, 70 + 430 * p * p); // cada vez más lento
+    })();
+  }
+  function showWinner() {
+    const box = $('reveal'), ids = data.winners || [];
+    const ws = ids.map(id => data.nominees.find(n => n.id === id)).filter(Boolean);
+    let html = '<div class="win"><span class="hud">Matense Awards 2026</span><h2 class="title gta gold" style="margin-top:22px">' + chiquiGta('El Chiqui de Oro 2026') + '</h2>';
+    if (!ws.length) html += '<h2 class="gta" style="font-size:150px;margin-top:120px">' + chiquiGta('Sin votos') + '</h2>';
+    else if (ws.length === 1) {
+      const w = ws[0], size = 470;
+      html += '<div class="hero" style="width:' + size + 'px;height:' + size + 'px"><div class="rays"></div>' + chiquiPhoto(w, 170).replace('class="ph"', 'class="ph" style="width:' + size + 'px;height:' + size + 'px"') + '</div>' +
+        '<h3 class="name gta gold" style="font-size:' + (w.name.length > 12 ? 130 : 170) + 'px">' + chiquiGta(w.name) + '</h3>' +
+        '<div class="votes">' + w.votes + (w.votes === 1 ? ' voto' : ' votos') + '</div>';
+    } else {
+      const size = Math.min(340, Math.floor(1700 / ws.length) - 50);
+      html += '<div class="tieLabel">¡Empate!</div><div class="ties">' + ws.map((w, k) =>
+        '<div class="t" style="animation-delay:' + (.2 + k * .15) + 's"><div class="hero" style="width:' + size + 'px;height:' + size + 'px;margin-top:0"><div class="rays" style="width:' + size * 2 + 'px;height:' + size * 2 + 'px;margin:-' + size + 'px 0 0 -' + size + 'px"></div>' +
+        chiquiPhoto(w, size * .36).replace('class="ph"', 'class="ph" style="width:' + size + 'px;height:' + size + 'px"') + '</div>' +
+        '<h3 class="name gta gold" style="font-size:' + Math.min(96, size * .3) + 'px">' + chiquiGta(w.name) + '</h3></div>').join('') + '</div>' +
+        '<div class="votes">' + ws[0].votes + (ws[0].votes === 1 ? ' voto' : ' votos') + ' cada uno</div>';
+    }
+    box.innerHTML = html + '</div><div class="flash"></div>';
+    if (ws.length) confetti(true);
+  }
+  function startReveal() {
+    shownReveal = data.revealId;
+    $('reveal').hidden = false; stage.classList.add('reveal-on');
+    if (data.revealAgoMs < 25000) suspense(showWinner); else showWinner(); // si la página se abre mucho después, directo al ganador
+  }
+
+  /* ---------- Confeti ---------- */
+  let confOn = false, parts = [];
+  const cv = $('confetti'), cx = cv.getContext('2d');
+  const COLORS = ['#FFC83D', '#FFE9A3', '#FF2EA6', '#FF9A2E', '#7B2CFF', '#ffffff'];
+  function confetti(on) {
+    if (on === confOn) return; confOn = on; cv.hidden = !on;
+    if (!on) return;
+    parts = Array.from({ length: 170 }, () => newPart(true));
+    let last = performance.now();
+    (function frame(t) {
+      if (!confOn) return;
+      const dt = Math.min(50, t - last) / 16.7; last = t;
+      cx.clearRect(0, 0, 1920, 1080);
+      for (const p of parts) {
+        p.y += p.vy * dt; p.x += (p.vx + Math.sin((p.y + p.ph) / 60) * 1.2) * dt; p.r += p.vr * dt;
+        if (p.y > 1110) Object.assign(p, newPart(false));
+        cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.scale(1, Math.cos(p.r * 1.7));
+        cx.fillStyle = p.c; cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); cx.restore();
+      }
+      requestAnimationFrame(frame);
+    })(last);
+  }
+  function newPart(first) {
+    return { x: Math.random() * 1920, y: first ? -Math.random() * 1100 : -30, vy: 2.2 + Math.random() * 3, vx: Math.random() * 1.6 - .8,
+      r: Math.random() * 6, vr: Math.random() * .12 - .06, w: 12 + Math.random() * 12, h: 7 + Math.random() * 8, ph: Math.random() * 400, c: COLORS[Math.random() * COLORS.length | 0] };
+  }
+
+  /* ---------- Estado ---------- */
+  function render() {
+    preload(data.nominees);
+    const st = data.state;
+    $('total').textContent = data.total;
+    $('totalLbl').textContent = data.total === 1 ? 'voto' : 'votos';
+    $('pill').className = 'pill ' + (st === 'open' ? 'open' : 'closed');
+    $('pillTxt').textContent = st === 'open' ? 'Votación abierta' : 'Votación cerrada';
+    if (st === 'revealed') {
+      $('head').classList.add('fadeout'); $('rows').classList.add('fadeout'); $('hidden').classList.add('fadeout');
+      if (shownReveal !== data.revealId) startReveal();
+      return;
+    }
+    if (shownReveal !== null) stopReveal();
+    $('head').classList.remove('fadeout');
+    if (data.bars) {
+      renderRows();
+      $('hidden').hidden = true; $('rows').hidden = false; $('rows').classList.remove('fadeout');
+    } else {
+      renderHidden();
+      $('rows').hidden = true; $('hidden').hidden = false; $('hidden').classList.remove('fadeout');
+    }
+  }
+  async function poll() {
+    try {
+      const r = await chiquiFetch('/estado' + (v ? '?v=' + v : ''), {}, 4000);
+      fails = 0; $('net').hidden = true;
+      if (!r.same) { data = r; v = r.v; render(); }
+    } catch (e) { if (++fails >= 3) $('net').hidden = false; }
+    setTimeout(poll, 1000);
+  }
+  poll();
+})();
+</script>

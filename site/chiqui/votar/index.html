@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>El Chiqui de Oro · Votá</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#140A1E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Anton&display=swap">
+<link rel="preload" as="image" href="/awards/votar/cielo.webp">
+<style>
+/* El Chiqui de Oro (Matense Awards 2026): estética GTA VI compartida por /chiqui/votar, /chiqui/resultados y /chiqui/admin.
+   Pricedown: se usa la instalada en la compu (PowerPoint en Windows) o /chiqui/pricedown.otf; si no hay, Anton.
+   Pricedown no tiene Ñ: las palabras con Ñ van con la otra fuente (clase .nn, la agrega chiquiGta()). */
+@font-face { font-family: 'Pricedown Chiqui'; font-display: swap;
+  src: local('Pricedown Black'), local('Pricedown Bl'), local('Pricedown'), url('/chiqui/pricedown.otf') format('opentype'), url('/awards/votar/pricedown.otf') format('opentype'); }
+:root {
+  --fondo: #140A1E; --tarjeta: #2A123A; --violeta: #7B2CFF; --rosa: #FF2EA6; --naranja: #FF9A2E; --oro: #FFC83D; --oro2: #FFE9A3;
+  --texto: #FFF6EC; --apagado: #CDB8E6;
+  --gta: 'Pricedown Chiqui', 'Anton', Impact, sans-serif;
+  --alt: 'Anton', Impact, sans-serif;
+  --cond: 'Bahnschrift', 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--fondo); color: var(--texto); font-family: var(--cond); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; touch-action: manipulation; }
+[hidden] { display: none !important; }
+.gta { font-family: var(--gta); font-weight: 400; text-transform: uppercase; line-height: .95; letter-spacing: .01em; }
+.gta .nn { font-family: var(--alt); letter-spacing: 0; }
+.gold { background: linear-gradient(180deg, #FFF4C2 0%, var(--oro) 45%, #E08A12 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  padding: .16em .05em .06em; /* lugar para tildes y signos: fuera de la caja el texto con degradé no se pinta */
+  filter: drop-shadow(0 3px 0 #3a1500) drop-shadow(0 0 18px rgba(255, 200, 61, .35)); }
+.hud { display: inline-block; background: var(--oro); color: #000; border: 3px solid #000; padding: 6px 12px 5px; font: 700 14px/1 var(--cond); letter-spacing: .16em; text-transform: uppercase; box-shadow: 4px 4px 0 #000; }
+/* Foto o iniciales */
+.ph { position: relative; overflow: hidden; background: linear-gradient(135deg, var(--violeta), var(--rosa) 55%, var(--naranja)); display: flex; align-items: center; justify-content: center; }
+.ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 28%; }
+.ph .ini { font-family: var(--alt); color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.35); letter-spacing: .02em; }
+
+body { min-height: 100dvh; font-size: 18px; }
+#bg { position: fixed; inset: 0; z-index: 0; background: var(--fondo) url('/awards/votar/cielo.webp') center 70% / cover no-repeat; }
+#bg::before { content: ''; position: absolute; inset: 0; background: url('/awards/votar/ciudad.webp') center bottom / auto 52vh no-repeat; opacity: .9; }
+#bg::after { content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(20,10,30,.78) 0%, rgba(20,10,30,.62) 40%, rgba(20,10,30,.88) 100%), radial-gradient(ellipse at 50% 0%, rgba(255,46,166,.18), transparent 60%); }
+main { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; padding: max(22px, env(safe-area-inset-top)) 14px max(28px, env(safe-area-inset-bottom)); }
+header { text-align: center; margin-bottom: 18px; }
+h1 { margin: 6px 0 0; font-size: clamp(38px, 11.5vw, 70px); white-space: nowrap; }
+.lead { margin: 10px 0 0; font: 600 20px/1.15 var(--cond); text-transform: uppercase; letter-spacing: .05em; color: var(--oro2); text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+
+/* Grilla de nominados */
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+@media (min-width: 560px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+.card { position: relative; border: 3px solid #000; background: var(--tarjeta); padding: 0; text-align: center; box-shadow: 4px 4px 0 #000; transition: transform .12s var(--ease), box-shadow .12s var(--ease); outline: 0; }
+.card::before { content: ''; position: absolute; inset: 0; border: 2px solid var(--rosa); pointer-events: none; z-index: 2; }
+.card .ph { aspect-ratio: 1; width: 100%; }
+.card .nm { display: flex; align-items: center; justify-content: center; min-height: 42px; padding: 5px 4px 6px; font: 700 17px/1.02 var(--cond); overflow-wrap: anywhere; text-transform: uppercase; letter-spacing: .03em; background: linear-gradient(180deg, #2A123A, #1E0C2B); }
+.card:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 #000; }
+.card:focus-visible::before { border-color: var(--oro); border-width: 3px; }
+
+/* Confirmación */
+.sheet { position: fixed; inset: 0; z-index: 10; display: flex; align-items: flex-end; justify-content: center; background: rgba(10,4,16,.72); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); animation: fade .2s ease both; }
+.sheet .box { width: 100%; max-width: 520px; background: linear-gradient(180deg, #3A1450, #22102F); border-top: 4px solid var(--oro); padding: 22px 18px max(22px, env(safe-area-inset-bottom)); text-align: center; animation: up .3s var(--ease) both; }
+@media (min-width: 560px) { .sheet { align-items: center; } .sheet .box { border: 4px solid var(--oro); box-shadow: 8px 8px 0 #000; } }
+.sheet .ph { width: 150px; height: 150px; margin: 0 auto; border-radius: 50%; border: 5px solid var(--oro); box-shadow: 0 0 0 4px #000, 0 0 40px rgba(255,200,61,.4); }
+.sheet .q { margin: 16px 0 4px; font: 600 20px var(--cond); text-transform: uppercase; letter-spacing: .08em; color: var(--apagado); }
+.sheet .who { margin: 0; font-size: 50px; }
+.btns { display: grid; gap: 10px; margin-top: 20px; }
+.btn { width: 100%; border: 3px solid #000; background: var(--naranja); color: #000; padding: 17px 14px; font: 700 22px/1 var(--cond); letter-spacing: .12em; text-transform: uppercase; box-shadow: 5px 5px 0 #000; }
+.btn:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 #000; }
+.btn:disabled { opacity: .6; }
+.ghost { border: 0; background: none; padding: 12px; font: 700 17px var(--cond); letter-spacing: .14em; text-transform: uppercase; color: var(--oro2); }
+.err { margin: 14px 0 0; color: #ffd0e6; background: rgba(255,46,166,.2); border: 2px solid var(--rosa); padding: 8px 12px; font: 500 17px var(--cond); }
+@keyframes fade { from { opacity: 0; } }
+@keyframes up { from { transform: translateY(40px); opacity: 0; } }
+
+/* Pantallas de mensaje */
+.msg { min-height: calc(100dvh - 60px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 10px 6px 40px; animation: pop .5s var(--ease) both; }
+.msg h2 { margin: 18px 0 0; font-size: clamp(50px, 15vw, 84px); }
+.msg .ph { width: 190px; height: 190px; border-radius: 50%; border: 6px solid var(--oro); box-shadow: 0 0 0 4px #000, 0 0 60px rgba(255,200,61,.45); }
+.msg .name { margin: 16px 0 0; font: 700 30px/1 var(--cond); text-transform: uppercase; letter-spacing: .05em; }
+.msg p { margin: 14px 0 0; font: 500 20px/1.3 var(--cond); color: var(--apagado); max-width: 420px; }
+.check { width: 92px; height: 92px; border-radius: 50%; background: var(--oro); border: 4px solid #000; box-shadow: 5px 5px 0 #000; display: flex; align-items: center; justify-content: center; }
+@keyframes pop { from { opacity: 0; transform: scale(.94); } }
+.load { text-align: center; padding: 30vh 0; font: 600 20px var(--cond); letter-spacing: .14em; text-transform: uppercase; color: var(--apagado); }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<main id="app"><div class="load">Cargando…</div></main>
+
+<script>
+// El Chiqui de Oro: utilidades compartidas
+const chiquiApi = '/api/sudoku/chiqui';
+function chiquiEsc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+// Texto para títulos en Pricedown: las palabras con Ñ van con otra fuente (Pricedown no tiene Ñ)
+function chiquiGta(t) { return chiquiEsc(t).split(/(\s+)/).map(w => /[ñÑ]/.test(w) ? '<span class="nn">' + w + '</span>' : w).join(''); }
+function chiquiInitials(name) {
+  const w = String(name).replace(/^(el|la)\s+/i, '').trim().split(/\s+/);
+  return ((w[0] || '?')[0] + (w[1] ? w[1][0] : (w[0] || '')[1] || '')).toUpperCase();
+}
+// Foto del nominado (o sus iniciales). size: tamaño de las iniciales en px
+function chiquiPhoto(n, size) {
+  return '<div class="ph"><span class="ini" style="font-size:' + size + 'px">' + chiquiEsc(chiquiInitials(n.name)) + '</span>' +
+    (n.photo ? '<img src="' + chiquiEsc(n.photo) + '" alt="" loading="eager" decoding="async" onerror="this.remove()">' : '') + '</div>';
+}
+async function chiquiFetch(path, opts = {}, timeoutMs = 6000) {
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), timeoutMs);
+  try {
+    const r = await fetch(chiquiApi + path, Object.assign({ cache: 'no-store', credentials: 'same-origin', signal: ctl.signal }, opts));
+    let data = {}; try { data = await r.json(); } catch (e) {}
+    if (!r.ok) { const e = new Error(data.error || 'Error ' + r.status); e.status = r.status; throw e; }
+    return data;
+  } finally { clearTimeout(t); }
+}
+
+(function () {
+  const app = document.getElementById('app');
+  const DEV_RE = /^[A-Za-z0-9-]{16,64}$/;
+  let data = null, pending = null, busy = false, err = '', lastKey = '';
+
+  // Un voto por celular: id en localStorage y en una cookie (el servidor revisa los dos)
+  function newId() {
+    if (crypto.randomUUID) return crypto.randomUUID();
+    const b = crypto.getRandomValues(new Uint8Array(16)); return Array.from(b, x => x.toString(16).padStart(2, '0')).join('');
+  }
+  function deviceId() {
+    let ls = null; try { ls = localStorage.getItem('gm-chiqui-id'); } catch (e) {}
+    const ck = (document.cookie.match(/(?:^|;\s*)gm_chiqui=([^;]+)/) || [])[1];
+    const id = DEV_RE.test(ls || '') ? ls : DEV_RE.test(ck || '') ? ck : newId();
+    try { if (ls !== id && !DEV_RE.test(ls || '')) localStorage.setItem('gm-chiqui-id', id); } catch (e) {}
+    if (!DEV_RE.test(ck || '')) document.cookie = 'gm_chiqui=' + id + '; Path=/; Max-Age=31536000; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+    return id;
+  }
+  const DEV = deviceId();
+
+  async function load() {
+    try { data = await chiquiFetch('/estado', { headers: { 'X-Chiqui': DEV } }); render(); }
+    catch (e) { if (!data) app.innerHTML = '<div class="load">Sin conexión. Reintentando…</div>'; }
+  }
+  const byId = id => data && data.nominees.find(n => n.id === id);
+
+  function render() {
+    if (!data) return;
+    const open = data.state === 'open', me = data.me || {};
+    const key = [data.state, me.voted, me.nominee_id, data.nominees.map(n => n.id + n.name + n.photo).join()].join('|');
+    if (key === lastKey) return; // nada cambió: no se redibuja (no se pierde el scroll)
+    lastKey = key;
+    if (me.voted) {
+      const n = byId(me.nominee_id) || { name: '', photo: null };
+      pending = null;
+      app.innerHTML = '<section class="msg">' +
+        '<div class="check"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></div>' +
+        '<h2 class="gta gold">' + chiquiGta('¡Voto registrado!') + '</h2>' +
+        (n.name ? '<div style="margin-top:26px">' + chiquiPhoto(n, 64) + '</div><div class="name">' + chiquiEsc(n.name) + '</div>' : '') +
+        '<p>' + (open ? 'Mirá la pantalla: el ganador se revela al final.' : 'Votación cerrada. Mirá la pantalla.') + '</p></section>';
+      return;
+    }
+    if (!open) {
+      pending = null;
+      app.innerHTML = '<section class="msg"><span class="hud">El Chiqui de Oro</span><h2 class="gta gold">' + chiquiGta('Votación cerrada') + '</h2>' +
+        '<p>' + (data.state === 'revealed' ? 'Mirá la pantalla.' : 'Cuando abra, esta página se actualiza sola.') + '</p></section>';
+      return;
+    }
+    app.innerHTML = '<header><span class="hud">Matense Awards 2026</span><h1 class="gta gold">' + chiquiGta('El Chiqui de Oro') + '</h1>' +
+      '<p class="lead">Tocá a quién votás</p></header>' +
+      '<div class="grid">' + data.nominees.map(n => '<button class="card" data-id="' + n.id + '">' + chiquiPhoto(n, 34) + '<span class="nm">' + chiquiEsc(n.name) + '</span></button>').join('') + '</div>' +
+      (data.nominees.length ? '' : '<p class="lead" style="text-align:center">Todavía no hay nominados.</p>');
+    if (pending) sheet();
+  }
+
+  function sheet() {
+    const n = byId(pending);
+    document.querySelector('.sheet')?.remove();
+    if (!n) { pending = null; return; }
+    const el = document.createElement('div');
+    el.className = 'sheet';
+    el.innerHTML = '<div class="box" role="dialog" aria-modal="true">' + chiquiPhoto(n, 50) +
+      '<p class="q">¿Votás a…?</p><h2 class="who gta gold">' + chiquiGta(n.name) + '</h2>' +
+      (err ? '<p class="err">' + chiquiEsc(err) + '</p>' : '') +
+      '<div class="btns"><button class="btn" id="ok"' + (busy ? ' disabled' : '') + '>' + (busy ? 'Votando…' : 'Confirmar voto') + '</button>' +
+      '<button class="ghost" id="no">Cancelar</button></div></div>';
+    document.body.appendChild(el);
+    el.addEventListener('click', e => { if (e.target === el && !busy) close(); });
+    el.querySelector('#no').onclick = () => { if (!busy) close(); };
+    el.querySelector('#ok').onclick = vote;
+  }
+  function close() { pending = null; err = ''; document.querySelector('.sheet')?.remove(); }
+
+  async function vote() {
+    if (busy || !pending) return;
+    busy = true; err = ''; sheet();
+    try {
+      await chiquiFetch('/votar', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Chiqui': DEV }, body: JSON.stringify({ nominee_id: pending }) });
+      try { localStorage.setItem('gm-chiqui-voto', String(pending)); } catch (e) {}
+      busy = false; close(); lastKey = ''; await load();
+    } catch (e) {
+      busy = false;
+      if (e.status === 409) { close(); lastKey = ''; await load(); return; } // ya votó o se cerró
+      err = e.name === 'AbortError' ? 'Sin conexión. Probá de nuevo.' : e.message;
+      sheet();
+    }
+  }
+
+  app.addEventListener('click', e => {
+    const c = e.target.closest('.card');
+    if (!c || !data || data.state !== 'open') return;
+    pending = Number(c.dataset.id); err = ''; sheet();
+  });
+
+  load();
+  setInterval(() => { if (!document.hidden && !busy) load(); }, 3000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+})();
+</script>
+</body>
+</html>

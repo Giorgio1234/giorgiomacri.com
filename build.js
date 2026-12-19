@@ -31,7 +31,10 @@ const PAGES = [
   ['amigo-invisible.html', 'amigo-invisible/index.html'],
   ['subir.html', 'subir/index.html'],
   ['awards-votar.html', 'awards/votar/index.html'],
-  ['awards-votar-admin.html', 'awards/votar/admin/index.html']
+  ['awards-votar-admin.html', 'awards/votar/admin/index.html'],
+  ['chiqui-votar.html', 'chiqui/votar/index.html'],
+  ['chiqui-resultados.html', 'chiqui/resultados/index.html'],
+  ['chiqui-admin.html', 'chiqui/admin/index.html']
 ];
 
 function inline(src) {
